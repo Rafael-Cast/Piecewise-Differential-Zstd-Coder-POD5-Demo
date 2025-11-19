@@ -13,6 +13,8 @@ RUN rm -rf ~/miniconda3/miniconda.sh
 
 RUN ~/miniconda3/bin/conda init bash && \
     source ~/.bashrc && \
+    conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main && \
+    conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r && \
     conda env create --file=env-docker.yaml && \
     conda activate PDZ && \
     git submodule update --init --recursive && \
@@ -27,7 +29,7 @@ RUN ~/miniconda3/bin/conda init bash && \
     cmake .. -DBUILD_TYPE:STRING=Release && \
     cd src/c++ && \
     make -j && \
-    conda install libstdcxx-ng=12
+    conda install libstdcxx-ng=12 -c conda-forge
 
 ENTRYPOINT ["/builder/build/src/c++/copy"]
 
