@@ -13,6 +13,27 @@ set(FQZCOMP_INCLUDE_DIR ${FQZCOMP_SOURCE_DIR})
 set(PGNANOCOMMON_INCLUDE_DIR ${CXX_SOURCES_ROOT}/commonLib)
 set(PGNANOCOMPRESSION_INCLUDE_DIR ${CXX_SOURCES_ROOT}/compressionLib)
 
+set(BUILD_BUNDLED false CACHE BOOLEAN "NULL")
+
+if (BUILD_BUNDLED)
+    set(CMAKE_BUILD_RPATH "$ORIGIN/lib")
+endif()
+
+#SET(BUILD_FAT_BINARY false CACHE BOOLEAN "NULL")
+#
+#if(BUILD_FAT_BINARY)
+#    message(STATUS "Configuring a static fat binary...")
+#    set(Boost_USE_STATIC_LIBS ON)
+#    set(Boost_USE_STATIC_LIBS ON)
+#    set(Protobuf_USE_STATIC_LIBS ON)
+#    set(ZLIB_USE_STATIC_LIBS ON)
+#    set(ARROW_BUILD_STATIC ON)
+#
+#    set(CMAKE_EXE_LINKER_FLAGS "-static-libgcc -static-libstdc++")
+#else()
+#    message(STATUS "Configuring a standard dynamic binary...")
+#endif()
+
 include_directories(${PGNANOCOMMON_INCLUDE_DIR})
 include_directories(${FQZCOMP_INCLUDE_DIR})
 include_directories(${PGNANOCOMPRESSION_INCLUDE_DIR})
