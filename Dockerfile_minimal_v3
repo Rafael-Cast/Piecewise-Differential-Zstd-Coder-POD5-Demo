@@ -9,12 +9,8 @@ RUN echo "max_parallel_downloads=20" >> /etc/dnf/dnf.conf
 
 RUN dnf install -y \
     wget \
-    gcc-c++ \
-    gcc \
     git \
-    make \
-    pax-utils \
-    libarrow-devel-8.0.1
+    pax-utils
 
 RUN mkdir -p ~/miniconda3
 RUN wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda3/miniconda.sh
@@ -24,8 +20,9 @@ RUN ~/miniconda3/bin/conda init bash && \
     source ~/.bashrc && \
     conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/main && \
     conda tos accept --override-channels --channel https://repo.anaconda.com/pkgs/r && \
-    conda env create --file=env-docker-fat-binary-v3.yaml && \
-    conda activate PDZ
+    conda env create --file=env-docker-fat-binary-v4.yaml
+
+RUN source ~/.bashrc && conda activate PDZ && conda install -c conda-forge --override-channels arrow-cpp=8.0.1 abseil-cpp=20210324.2
 
 RUN source ~/.bashrc \
   git submodule update --init --recursive && \
@@ -36,4 +33,3 @@ RUN source ~/.bashrc \
   rm .git && \
   cd .. && \
   mkdir -p build
-

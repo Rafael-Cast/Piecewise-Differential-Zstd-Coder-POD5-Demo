@@ -1,0 +1,35 @@
+name: PDZ
+channels:
+  - conda-forge
+channel_priority: strict
+dependencies:
+  - _libgcc_mutex=0.1=conda_forge
+  - libdeflate=1.17
+  - lz4-c=1.9.4=h6a678d5_0
+  - patchelf=0.17.2=h6a678d5_0
+  - libboost=1.73.0=h28710b8_12
+  - libbrotlicommon=1.0.9=h5eee18b_7
+  - libbrotlidec=1.0.9=h5eee18b_7
+  - libbrotlienc=1.0.9=h5eee18b_7
+  - gsl=2.7=he838d99_0
+  - flatbuffers=2.0.0=h2531618_0
+  - boost-cpp=1.73.0=h7f8727e_12
+  - brotli=1.0.9=h5eee18b_7
+  - brotli-bin=1.0.9=h5eee18b_7
+  - bzip2=1.0.8
+  - zlib=1.2.13
+  - zstd=1.5.5=hc292b87_0
+  - arrow-cpp=8.0.1
+  - setuptools==68.0.0
+  - setuptools_scm==7.1.0
+  - abseil-cpp=20210324.2
+  - cmake=3.26.4=h96355d8_0
+  - make=4.3
+  - ld_impl_linux-64>=2.38
+  - libgcc-ng=13.1.0
+  - libstdcxx-ng=12.3.0
+  - gxx_linux-64=12.3.0
+  - gcc_linux-64=12.3.0
+  - sysroot_linux-64=2.17
+  - pip:
+    - zstandard==0.19.0
