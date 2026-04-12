@@ -10,6 +10,12 @@
 #include "pdz_writer_state.h"
 #include "../../../../src/c++/lib-682-nanopore-compression/c++/src/definitions/unconditional286/unconditional286_api.hpp"
 
+#ifdef IS_BENCHMARKING
+#include "split_benchmarker.h"
+#include <chrono>
+using Clock = std::chrono::steady_clock;
+#endif
+
 // TODO: Use SampleType instead of int16_t
 namespace pdz {
 
@@ -21,7 +27,17 @@ pod5::Status decompress_signal(
     gsl::span<std::int16_t> const & destination,
     pdz::PDZReaderState & state)
 {
+    #ifdef IS_BENCHMARKING
+    const auto t_start = Clock::now();
+    #endif
+
     Unconditional286CompressorSSE::decode(compressed_bytes.data(), destination.data());
+    #ifdef IS_BENCHMARKING
+    const auto t_end = Clock::now();
+    const auto elapsed = t_end - t_start;
+    pdz::split_benchmarker::SplitBenchmarker::add_time(elapsed);
+    #endif
+
     return pod5::Status::OK();
 }
 
@@ -33,7 +49,15 @@ arrow::Result<std::size_t> compress_signal(
     bool is_last_batch,
     pdz::PDZWriterState & state)
 {
+    #ifdef IS_BENCHMARKING
+    const auto t_start = Clock::now();
+    #endif
     const auto final_size = Unconditional286CompressorSSE::encode(samples.data(), samples.size(), destination.data());
+    #ifdef IS_BENCHMARKING
+    const auto t_end = Clock::now();
+    pdz::split_benchmarker::SplitBenchmarker::add_time(t_end - t_start);
+    #endif
+
     return arrow::Result<std::size_t>(final_size);
 }
 
