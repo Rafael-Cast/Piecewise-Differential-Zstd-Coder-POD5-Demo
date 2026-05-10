@@ -3,6 +3,7 @@
 #include <cstring>
 #include <iostream>
 #include <map>
+#include <memory>
 #include <unistd.h>
 #include <stdexcept>
 #include <boost/uuid/uuid.hpp>
