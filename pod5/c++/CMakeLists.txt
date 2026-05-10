@@ -178,7 +178,7 @@ list(APPEND public_headers
 set_target_properties(pod5_format_fork
     PROPERTIES
         POSITION_INDEPENDENT_CODE 1
-        CXX_STANDARD 14
+    CXX_STANDARD 17
         PUBLIC_HEADER "${public_headers}"
 )
 
