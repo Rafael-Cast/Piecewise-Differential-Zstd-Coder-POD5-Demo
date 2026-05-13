@@ -13,41 +13,69 @@ typedef struct
 	CompressionOption comp_opt;
 } copy_cli_args;
 
+static void print_usage(const char *program_name, std::ostream &stream)
+{
+	stream << "Usage:\n"
+	       << "  " << program_name
+	       << " <input_file> <output_file> [--VBZ|--PDZ|--uncompressed]\n\n"
+	       << "Options:\n"
+	       << "  --VBZ            Write output with VBZ signal compression\n"
+	       << "  --PDZ            Write output with PDZ signal compression\n"
+	       << "  --uncompressed   Write output with uncompressed signal data\n"
+	       << "  -h, --help       Show this help message and exit\n\n"
+	       << "If no compression option is provided, the default signal compression is used.\n";
+}
+
+static void exit_with_usage_error(const char *program_name, const char *message)
+{
+	std::cerr << message << "\n\n";
+	print_usage(program_name, std::cerr);
+	exit(EXIT_FAILURE);
+}
+
 copy_cli_args parse_args(int argc, char **argv, char *curr_dir)
 {
 	copy_cli_args res;
 
+	if ((argc > 1) && ((strcmp(argv[1], "--help") == 0) || (strcmp(argv[1], "-h") == 0)))
+	{
+		print_usage(argv[0], std::cout);
+		exit(EXIT_SUCCESS);
+	}
+
 	if (argc > 4)
 	{
-		std::cerr << "Ignoring extra arguments (only first 3 considered)\n";
+		std::cerr << "Ignoring extra arguments (only input, output, and one compression option are used)\n";
 	}
 	if (argc == 1)
 	{
-		std::cerr << "No input file specified\n";
-		exit(EXIT_FAILURE);
+		exit_with_usage_error(argv[0], "No input file specified");
 	}
 	if (argc == 2)
 	{
-		std::cerr << "No output file specified\n";
-		exit(EXIT_FAILURE);
+		exit_with_usage_error(argv[0], "No output file specified");
 	}
 	res.comp_opt = DEFAULT_SIGNAL_COMPRESSION;
-	if (strncmp(argv[3], "--VBZ", 5) == 0)
+	if (argc >= 4)
 	{
-		res.comp_opt = VBZ_SIGNAL_COMPRESSION;
-	}
-	else if (strncmp(argv[3], "--uncompressed", 14) == 0)
-	{
-		res.comp_opt = UNCOMPRESSED_SIGNAL;
-	}
-	else if (strncmp(argv[3], "--PDZ", 5) == 0)
-	{
-		res.comp_opt = PDZ_SIGNAL_COMPRESSION;
-	}
-	else
-	{
-		std::cerr << "Incorrect compression method";
-		exit(EXIT_FAILURE);
+		if (strcmp(argv[3], "--VBZ") == 0)
+		{
+			res.comp_opt = VBZ_SIGNAL_COMPRESSION;
+		}
+		else if (strcmp(argv[3], "--uncompressed") == 0)
+		{
+			res.comp_opt = UNCOMPRESSED_SIGNAL;
+		}
+		else if (strcmp(argv[3], "--PDZ") == 0)
+		{
+			res.comp_opt = PDZ_SIGNAL_COMPRESSION;
+		}
+		else
+		{
+			exit_with_usage_error(
+				argv[0],
+				"Incorrect compression method; expected --VBZ, --PDZ, or --uncompressed");
+		}
 	}
 	
 	res.in_filename = argv[1];
